@@ -10,7 +10,7 @@ import java.util.List;
 
 public class GravityModel {
   List<ModelLine> lines = new ArrayList<>();
-  String readModel(String fileName) throws IOException {
+  List<ModelLine> readModel(String fileName) throws IOException {
     final Path path = Paths.get(fileName);
     String line;
     try(BufferedReader reader = Files.newBufferedReader(path)) {
@@ -35,9 +35,9 @@ public class GravityModel {
     System.out.println(lines.size());
 
     }
-    return line;
+    return lines;
   }
-  private record ModelLine(short degree, short order, double cnm, double snm, double dcnm, double dsnm) {}
+  record ModelLine(short degree, short order, double cnm, double snm, double dcnm, double dsnm) {}
 }
 
 
